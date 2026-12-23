@@ -7,9 +7,9 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "CareSync — Telehealth & Specialist Care",
+  title: "AID 24-7 — Virtual Medical Assistant & Care Booking",
   description:
-    "Find verified specialists, book consultation slots, and get AI-guided health triage.",
+    "Round-the-clock AI symptom triage, verified specialist slots, and unified care records.",
 };
 
 export default function RootLayout({
@@ -18,9 +18,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body
-        className={`${inter.className} min-h-screen bg-white text-slate-900 antialiased transition-colors duration-200 dark:bg-[#0b1120] dark:text-slate-100`}
+        className={`${inter.className} min-h-screen bg-[var(--bg-canvas)] text-[var(--text-body)] antialiased transition-colors duration-200`}
       >
         <Navbar />
         {children}

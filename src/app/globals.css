@@ -1,27 +1,45 @@
 @import "tailwindcss";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #F5F9FF;
+  --bg-alt: #EAF2FF;
+  --bg-card: #FFFFFF;
+  --bg-card-highlight: #E6F0FF;
+  --border-subtle: #D9E4F5;
+  --text-heading: #0A1A33;
+  --text-body: #51627F;
+  --btn-primary-bg: #2563EB;
+  --btn-primary-text: #FFFFFF;
+  --beam-gradient: radial-gradient(
+    ellipse 70% 45% at 50% 50%,
+    rgba(158, 213, 255, 0.55),
+    transparent 72%
+  );
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --bg-canvas: #030D22;
+  --bg-alt: #061330;
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --bg-card-highlight: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(124, 200, 255, 0.15);
+  --text-heading: #A9B9E0;
+  --text-body: #8EA0C4;
+  --btn-primary-bg: #8FD3FF;
+  --btn-primary-text: #041026;
+  --beam-gradient:
+    radial-gradient(
+      ellipse 65% 24% at 50% 50%,
+      rgba(224, 244, 255, 0.92),
+      rgba(124, 200, 255, 0.55) 45%,
+      rgba(47, 123, 255, 0.25) 70%,
+      transparent 88%
+    );
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.aid-beam {
+  background: var(--beam-gradient);
+  filter: blur(28px);
 }
