@@ -20,7 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.className} min-h-screen bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-white`}
+        className={`${inter.className} min-h-screen bg-white text-slate-900 antialiased transition-colors duration-200 dark:bg-[#0b1120] dark:text-slate-100`}
       >
         <Navbar />
         {children}
