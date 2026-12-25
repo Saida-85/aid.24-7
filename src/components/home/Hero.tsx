@@ -3,12 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  HeartPulse,
+  Heart,
   MapPin,
   Search,
   ShieldCheck,
@@ -16,59 +15,51 @@ import {
   Star,
 } from "lucide-react";
 
-const POPULAR_DEPARTMENTS = [
-  "Cardiology",
-  "Neurology",
-  "Pediatrics",
-  "Dermatology",
-];
+const SPECIALTIES = ["Cardiology", "Neurology", "Pediatrics", "Dermatology"];
+const CITIES = ["Dhaka", "Chattogram", "Sylhet"];
 
-const POPULAR_CITIES = ["Dhaka", "Chattogram", "Sylhet"];
-
-const PREVIEW_DOCTORS = [
+const FEATURED_DOCTORS = [
   {
-    id: "doc-1",
+    id: "dr-farhana",
     name: "Dr. Farhana Rahman",
     specialty: "Pediatrics",
     city: "Chattogram",
-    fee: "৳1,000",
+    fee: "৳1,000 / visit",
     rating: "4.9",
     initials: "FR",
   },
   {
-    id: "doc-2",
+    id: "dr-tanvir",
     name: "Dr. Tanvir Ahmed",
     specialty: "Cardiology",
     city: "Dhaka",
-    fee: "৳1,500",
+    fee: "৳1,500 / visit",
     rating: "4.8",
     initials: "TA",
   },
   {
-    id: "doc-3",
+    id: "dr-mehnaz",
     name: "Dr. Mehnaz Chowdhury",
     specialty: "Dermatology",
     city: "Sylhet",
-    fee: "৳1,200",
+    fee: "৳1,200 / visit",
     rating: "4.9",
     initials: "MC",
   },
 ];
 
-type PreviewTab = "doctors" | "triage" | "metrics";
+type TabKey = "doctors" | "triage" | "metrics";
 
 export function Hero() {
   const router = useRouter();
-  const prefersReducedMotion = useReducedMotion();
-
   const [query, setQuery] = useState("");
   const [city, setCity] = useState("");
-  const [activeTab, setActiveTab] = useState<PreviewTab>("doctors");
-  const [docIndex, setDocIndex] = useState(0);
+  const [activeTab, setActiveTab] = useState<TabKey>("doctors");
+  const [doctorIdx, setDoctorIdx] = useState(0);
 
-  const activeDoctor = PREVIEW_DOCTORS[docIndex];
+  const doctor = FEATURED_DOCTORS[doctorIdx];
 
-  function handleSearch(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const params = new URLSearchParams();
     if (query.trim()) params.set("q", query.trim());
@@ -76,167 +67,135 @@ export function Hero() {
     router.push(`/doctors${params.toString() ? `?${params.toString()}` : ""}`);
   }
 
-  function handleNextDoctor() {
-    setDocIndex((prev) => (prev + 1) % PREVIEW_DOCTORS.length);
-  }
-
-  function handlePrevDoctor() {
-    setDocIndex((prev) => (prev === 0 ? PREVIEW_DOCTORS.length - 1 : prev - 1));
-  }
-
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-teal-50/70 via-white to-slate-50/60 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-20">
-        {/* Left Column */}
-        <motion.div
-          initial={
-            prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }
-          }
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="lg:col-span-7"
-        >
-          {/* Trust Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-100/70 px-3.5 py-1.5 text-xs font-medium text-teal-800 dark:border-teal-800/60 dark:bg-teal-950/60 dark:text-teal-300">
-            <ShieldCheck className="h-3.5 w-3.5" />
+    <section className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-alt)]">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+        <div className="lg:col-span-7">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-heading)]">
+            <ShieldCheck className="h-3.5 w-3.5 text-[var(--btn-primary-bg)]" />
             <span>BMDC-Verified Doctors • Guaranteed Time Slots</span>
           </div>
 
-          {/* Headline */}
-          <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem] lg:leading-[1.1] dark:text-white">
-            Trusted Medical Care &{" "}
-            <span className="relative inline-block text-teal-600 dark:text-teal-400">
-              Effortless Appointments
+          <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-[var(--text-heading)] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
+            Smart Care Routing &amp;{" "}
+            <span className="relative inline-block">
+              Instant Slot Booking
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-1 h-1 rounded-full bg-teal-400/70 dark:bg-teal-500/60"
+                className="absolute inset-x-0 bottom-1 h-1 rounded-full bg-[var(--btn-primary-bg)]/50"
               />
             </span>
           </h1>
 
-          {/* Subtitle */}
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-body)] sm:text-lg">
             Compare verified specialists across departments, book confirmed
-            in-person or video consultations in seconds, and get AI-guided
-            symptom direction before you visit.
+            in-person or video visits, get AI triage guidance, and check out
+            with transparent clinic pricing.
           </p>
 
-          {/* Dual Search Bar */}
           <form
-            onSubmit={handleSearch}
-            className="mt-8 flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg shadow-slate-200/60 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900 dark:shadow-none"
+            onSubmit={handleSubmit}
+            className="mt-8 flex flex-col gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2 shadow-sm backdrop-blur-md sm:flex-row sm:items-center"
           >
             <div className="flex flex-1 items-center gap-2.5 px-3 py-2">
-              <Search className="h-4 w-4 shrink-0 text-slate-400" />
+              <Search className="h-4 w-4 shrink-0 text-[var(--text-body)]" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Specialty, symptom, or doctor name..."
-                className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white"
+                placeholder="Search specialty, condition, or doctor..."
+                className="w-full bg-transparent text-sm text-[var(--text-heading)] outline-none placeholder:text-[var(--text-body)]/70"
               />
             </div>
 
-            <div className="hidden h-7 w-px bg-slate-200 sm:block dark:bg-slate-800" />
+            <div className="hidden h-7 w-px bg-[var(--border-subtle)] sm:block" />
 
-            <div className="flex flex-1 items-center gap-2.5 px-3 py-2 sm:max-w-[200px]">
-              <MapPin className="h-4 w-4 shrink-0 text-slate-400" />
+            <div className="flex flex-1 items-center gap-2.5 px-3 py-2 sm:max-w-[195px]">
+              <MapPin className="h-4 w-4 shrink-0 text-[var(--text-body)]" />
               <input
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="City (e.g. Dhaka)"
-                className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white"
+                className="w-full bg-transparent text-sm text-[var(--text-heading)] outline-none placeholder:text-[var(--text-body)]/70"
               />
             </div>
 
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-700"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--btn-primary-bg)] px-5 py-3 text-sm font-semibold text-[var(--btn-primary-text)] transition hover:opacity-90"
             >
-              <span>Search Care</span>
+              <span>Find Specialist</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>
 
-          {/* Popular Chips */}
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-medium text-[var(--text-body)]">
               Popular:
             </span>
-            {POPULAR_DEPARTMENTS.map((dept) => (
+            {SPECIALTIES.map((item) => (
               <Link
-                key={dept}
-                href={`/doctors?department=${encodeURIComponent(dept)}`}
-                className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 transition hover:border-teal-400 hover:text-teal-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-600"
+                key={item}
+                href={`/doctors?department=${encodeURIComponent(item)}`}
+                className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 text-xs font-medium text-[var(--text-heading)] transition hover:bg-[var(--bg-card-highlight)]"
               >
-                {dept}
+                {item}
               </Link>
             ))}
-            {POPULAR_CITIES.map((c) => (
+            {CITIES.map((item) => (
               <Link
-                key={c}
-                href={`/doctors?city=${encodeURIComponent(c)}`}
-                className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600 transition hover:border-teal-400 hover:text-teal-700 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-300"
+                key={item}
+                href={`/doctors?city=${encodeURIComponent(item)}`}
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 text-xs font-medium text-[var(--text-body)] transition hover:bg-[var(--bg-card-highlight)] hover:text-[var(--text-heading)]"
               >
                 <MapPin className="h-3 w-3" />
-                {c}
+                {item}
               </Link>
             ))}
           </div>
 
-          {/* Bottom Helper Links */}
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium">
             <Link
               href="/ai-assistant"
-              className="inline-flex items-center gap-1.5 text-teal-700 transition hover:text-teal-800 dark:text-teal-400"
+              className="inline-flex items-center gap-1.5 text-[var(--text-heading)] underline-offset-4 hover:underline"
             >
-              <Sparkles className="h-3.5 w-3.5" />
-              Not sure who to see? Ask our AI Health Assistant
+              <Sparkles className="h-3.5 w-3.5 text-[var(--btn-primary-bg)]" />
+              Unsure which specialist? Try AID 24-7 Triage
             </Link>
-            <span className="hidden text-slate-300 sm:inline dark:text-slate-700">
+            <span className="hidden text-[var(--border-subtle)] sm:inline">
               •
             </span>
-            <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-              <ShieldCheck className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-              Secure SSLCommerz Checkout
+            <span className="inline-flex items-center gap-1.5 text-[var(--text-body)]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[var(--btn-primary-bg)]" />
+              SSLCommerz Verified Checkout
             </span>
           </div>
-        </motion.div>
+        </div>
 
-        {/* Right Column — Interactive Preview Card */}
-        <motion.div
-          initial={
-            prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }
-          }
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.08 }}
-          className="lg:col-span-5"
-        >
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xl shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
-            {/* Card Header */}
+        <div className="lg:col-span-5">
+          <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-sm backdrop-blur-md">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
-                  <span className="h-2 w-2 rounded-full bg-teal-500" />
-                  Live Care Network
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[var(--text-body)] uppercase">
+                  <span className="h-2 w-2 rounded-full bg-[var(--btn-primary-bg)]" />
+                  Live Telehealth Network
                 </p>
-                <h2 className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
-                  Book in Minutes
+                <h2 className="mt-1 text-xl font-bold text-[var(--text-heading)]">
+                  Instant Care Coordination
                 </h2>
               </div>
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 text-teal-600 dark:bg-teal-950/70 dark:text-teal-400">
-                <HeartPulse className="h-5 w-5" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-highlight)] text-[var(--text-heading)]">
+                <Heart className="h-5 w-5" />
               </div>
             </div>
 
-            {/* Tabs */}
-            <div className="mt-5 grid grid-cols-3 rounded-xl bg-slate-100 p-1 text-xs font-medium dark:bg-slate-800">
+            <div className="mt-5 grid grid-cols-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1 text-xs font-medium">
               {(
                 [
-                  { id: "doctors", label: "Top Doctors" },
-                  { id: "triage", label: "AI Triage" },
-                  { id: "metrics", label: "Trust Stats" },
+                  { id: "doctors", label: "Live Doctors" },
+                  { id: "triage", label: "Quick AI Triage" },
+                  { id: "metrics", label: "Trust Metrics" },
                 ] as const
               ).map((tab) => (
                 <button
@@ -245,8 +204,8 @@ export function Hero() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`rounded-lg py-2 transition ${
                     activeTab === tab.id
-                      ? "bg-white text-teal-700 shadow-sm dark:bg-slate-900 dark:text-teal-400"
-                      : "text-slate-600 hover:text-slate-900 dark:text-slate-300"
+                      ? "bg-[var(--bg-card-highlight)] font-semibold text-[var(--text-heading)]"
+                      : "text-[var(--text-body)] hover:text-[var(--text-heading)]"
                   }`}
                 >
                   {tab.label}
@@ -254,30 +213,29 @@ export function Hero() {
               ))}
             </div>
 
-            {/* Tab Content */}
-            <div className="mt-5 rounded-2xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+            <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card-highlight)] p-4">
               {activeTab === "doctors" && (
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white">
-                        {activeDoctor.initials}
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--btn-primary-bg)] text-sm font-bold text-[var(--btn-primary-text)]">
+                        {doctor.initials}
                       </div>
                       <div>
-                        <p className="text-sm font-bold text-slate-900 dark:text-white">
-                          {activeDoctor.name}
+                        <p className="text-sm font-bold text-[var(--text-heading)]">
+                          {doctor.name}
                         </p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
-                          {activeDoctor.specialty} • {activeDoctor.city}
+                        <p className="text-xs text-[var(--text-body)]">
+                          {doctor.specialty} • {doctor.city}
                         </p>
-                        <p className="mt-0.5 text-xs font-semibold text-teal-700 dark:text-teal-400">
-                          {activeDoctor.fee} / consultation
+                        <p className="mt-0.5 text-xs font-semibold text-[var(--text-heading)]">
+                          {doctor.fee}
                         </p>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
-                      <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                      {activeDoctor.rating}
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-0.5 text-xs font-semibold text-[var(--text-heading)]">
+                      <Star className="h-3 w-3 fill-current" />
+                      {doctor.rating}
                     </span>
                   </div>
 
@@ -285,26 +243,34 @@ export function Hero() {
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
-                        onClick={handlePrevDoctor}
                         aria-label="Previous doctor"
-                        className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                        onClick={() =>
+                          setDoctorIdx((prev) =>
+                            prev === 0 ? FEATURED_DOCTORS.length - 1 : prev - 1,
+                          )
+                        }
+                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1.5 text-[var(--text-heading)] transition hover:bg-[var(--bg-canvas)]"
                       >
                         <ChevronLeft className="h-4 w-4" />
                       </button>
                       <button
                         type="button"
-                        onClick={handleNextDoctor}
                         aria-label="Next doctor"
-                        className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                        onClick={() =>
+                          setDoctorIdx(
+                            (prev) => (prev + 1) % FEATURED_DOCTORS.length,
+                          )
+                        }
+                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1.5 text-[var(--text-heading)] transition hover:bg-[var(--bg-canvas)]"
                       >
                         <ChevronRight className="h-4 w-4" />
                       </button>
                     </div>
                     <Link
-                      href={`/doctors/${activeDoctor.id}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-teal-700"
+                      href={`/doctors/${doctor.id}`}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--btn-primary-bg)] px-4 py-2 text-xs font-semibold text-[var(--btn-primary-text)] transition hover:opacity-90"
                     >
-                      View Slots
+                      Book Slot
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -313,58 +279,60 @@ export function Hero() {
 
               {activeTab === "triage" && (
                 <div className="space-y-3">
-                  <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                    Describe your symptoms to get instant guidance on which
-                    specialist department to book next.
+                  <p className="text-xs leading-relaxed text-[var(--text-body)]">
+                    Describe symptoms and duration to get an instant department
+                    recommendation before booking.
                   </p>
                   <Link
                     href="/ai-assistant"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-teal-700"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--btn-primary-bg)] px-4 py-2 text-xs font-semibold text-[var(--btn-primary-text)] transition hover:opacity-90"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
-                    Start AI Triage
+                    Launch Triage
                   </Link>
                 </div>
               )}
 
               {activeTab === "metrics" && (
                 <div className="grid grid-cols-2 gap-3 text-center">
-                  <div className="rounded-xl bg-white p-3 dark:bg-slate-900">
-                    <p className="text-lg font-bold text-teal-700 dark:text-teal-400">
-                      10,000+
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3">
+                    <p className="text-lg font-bold text-[var(--text-heading)]">
+                      12,400+
                     </p>
-                    <p className="text-[11px] text-slate-500">Consultations</p>
+                    <p className="text-[11px] text-[var(--text-body)]">
+                      Confirmed Visits
+                    </p>
                   </div>
-                  <div className="rounded-xl bg-white p-3 dark:bg-slate-900">
-                    <p className="text-lg font-bold text-teal-700 dark:text-teal-400">
-                      98.4%
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3">
+                    <p className="text-lg font-bold text-[var(--text-heading)]">
+                      98.6%
                     </p>
-                    <p className="text-[11px] text-slate-500">Satisfaction</p>
+                    <p className="text-[11px] text-[var(--text-body)]">
+                      Patient Rating
+                    </p>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Specialist CTA Banner */}
-            <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-teal-50/90 p-4 dark:bg-teal-950/40">
+            <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
               <div>
-                <p className="text-xs font-bold text-slate-900 dark:text-white">
-                  Practicing physician or clinic?
+                <p className="text-xs font-bold text-[var(--text-heading)]">
+                  Are you a licensed specialist?
                 </p>
-                <p className="mt-0.5 text-[11px] leading-snug text-slate-600 dark:text-slate-300">
-                  Manage schedules, queues, and digital prescriptions in one
-                  workspace.
+                <p className="mt-0.5 text-[11px] leading-snug text-[var(--text-body)]">
+                  Manage daily slots, patient queues, and digital prescriptions.
                 </p>
               </div>
               <Link
                 href="/register"
-                className="shrink-0 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-teal-700"
+                className="shrink-0 rounded-xl bg-[var(--btn-primary-bg)] px-3.5 py-2 text-xs font-semibold text-[var(--btn-primary-text)] transition hover:opacity-90"
               >
-                Join Us
+                Join Now
               </Link>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

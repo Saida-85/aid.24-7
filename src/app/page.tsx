@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Hero } from "@/components/home/Hero";
 import {
   Activity,
   BellRing,
@@ -56,35 +56,10 @@ const CAPABILITIES = [
 export default function HomePage() {
   return (
     <main>
-      {/* Hero + Luminous Beam */}
-      <section className="relative overflow-hidden px-4 pt-20 pb-24 text-center sm:px-6 lg:px-8">
-        <p className="text-xs font-medium tracking-[0.28em] text-[var(--text-body)] uppercase">
-          Your Round-the-Clock
-        </p>
-        <h1 className="mx-auto mt-4 max-w-4xl text-4xl font-light tracking-[0.14em] text-[var(--text-heading)] uppercase sm:text-6xl">
-          AID 24-7 Care
-        </h1>
-        <p className="mx-auto mt-3 text-sm tracking-[0.26em] text-[var(--text-body)] uppercase">
-          Virtual Triage &amp; Booking
-        </p>
+      <Hero />
 
-        <div className="mt-8 flex justify-center">
-          <Link
-            href="/ai-assistant"
-            className="rounded-full bg-[var(--btn-primary-bg)] px-6 py-2.5 text-sm font-semibold text-[var(--btn-primary-text)] transition hover:opacity-90"
-          >
-            Start Triage
-          </Link>
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="aid-beam pointer-events-none mx-auto mt-10 h-56 w-full max-w-5xl rounded-full"
-        />
-      </section>
-
-      {/* Alternate Section + 6 Capability Cards */}
-      <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-alt)] px-4 py-20 sm:px-6 lg:px-8">
+      {/* 6 Capability Cards */}
+      <section className="bg-[var(--bg-canvas)] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center text-2xl font-light tracking-[0.16em] text-[var(--text-heading)] uppercase sm:text-3xl">
             Faster Context for Better Recovery
